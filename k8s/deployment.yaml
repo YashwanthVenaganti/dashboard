@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vite-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vite-dashboard
+  template:
+    metadata:
+      labels:
+        app: vite-dashboard
+    spec:
+      containers:
+        - name: vite-dashboard
+          image: vite-react-dashboard:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
+
